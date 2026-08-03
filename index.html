@@ -267,6 +267,45 @@
     font-weight: 500;
   }
 
+  .cal-day.available {
+    background: var(--cream);
+    border-color: var(--sandy-brown);
+    color: var(--dark);
+    cursor: default;
+    font-weight: 500;
+  }
+
+  .cal-day.available::after { display: none; }
+
+  .cal-day.available .cal-tooltip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--dark);
+    color: var(--cream);
+    font-size: 0.65rem;
+    white-space: nowrap;
+    padding: 6px 10px;
+    line-height: 1.5;
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .cal-day.available .cal-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: var(--dark);
+  }
+
+  .cal-day.available:hover .cal-tooltip { display: block; }
+
   .cal-note {
     font-size: 0.65rem;
     color: var(--muted);
@@ -565,17 +604,14 @@
   <h2>Sandy's Calendar</h2>
 
   <div class="calendar-grid">
-    <div class="cal-header">M</div><div class="cal-header">T</div><div class="cal-header">W</div>
-    <div class="cal-header">T</div><div class="cal-header">F</div><div class="cal-header">S</div><div class="cal-header">S</div>
+    <div class="cal-header">S</div><div class="cal-header">M</div><div class="cal-header">T</div><div class="cal-header">W</div><div class="cal-header">T</div><div class="cal-header">F</div><div class="cal-header">S</div>
 
-    <div class="cal-day busy">1</div><div class="cal-day busy">2</div><div class="cal-day busy">3</div>
-    <div class="cal-day busy">4</div><div class="cal-day busy">5</div><div class="cal-day busy">6</div><div class="cal-day busy">7</div>
-    <div class="cal-day busy">8</div><div class="cal-day busy">9</div><div class="cal-day busy today">10</div>
-    <div class="cal-day busy">11</div><div class="cal-day busy">12</div><div class="cal-day busy">13</div><div class="cal-day busy">14</div>
-    <div class="cal-day busy">15</div><div class="cal-day busy">16</div><div class="cal-day busy">17</div>
-    <div class="cal-day busy">18</div><div class="cal-day busy">19</div><div class="cal-day busy">20</div><div class="cal-day busy">21</div>
-    <div class="cal-day busy">22</div><div class="cal-day busy">23</div><div class="cal-day busy">24</div>
-    <div class="cal-day busy">25</div><div class="cal-day busy">26</div><div class="cal-day busy">27</div><div class="cal-day busy">28</div>
+    <div class="cal-day" style="border:none;background:transparent;"></div><div class="cal-day" style="border:none;background:transparent;"></div><div class="cal-day" style="border:none;background:transparent;"></div><div class="cal-day" style="border:none;background:transparent;"></div><div class="cal-day" style="border:none;background:transparent;"></div><div class="cal-day" style="border:none;background:transparent;"></div><div class="cal-day busy">1</div>
+    <div class="cal-day busy">2</div><div class="cal-day busy">3</div><div class="cal-day busy">4</div><div class="cal-day busy">5</div><div class="cal-day available">6<span class="cal-tooltip">Going out with Joe<br>7:00 PM</span></div><div class="cal-day busy">7</div><div class="cal-day busy">8</div>
+    <div class="cal-day busy">9</div><div class="cal-day busy">10</div><div class="cal-day busy">11</div><div class="cal-day busy">12</div><div class="cal-day busy">13</div><div class="cal-day busy">14</div><div class="cal-day busy">15</div>
+    <div class="cal-day busy">16</div><div class="cal-day busy">17</div><div class="cal-day busy">18</div><div class="cal-day busy">19</div><div class="cal-day busy">20</div><div class="cal-day busy">21</div><div class="cal-day busy">22</div>
+    <div class="cal-day busy">23</div><div class="cal-day busy">24</div><div class="cal-day busy">25</div><div class="cal-day busy">26</div><div class="cal-day busy">27</div><div class="cal-day busy">28</div><div class="cal-day busy">29</div>
+    <div class="cal-day busy">30</div><div class="cal-day busy">31</div>
   </div>
   <p class="cal-note">✕ = Occupied &nbsp;·&nbsp; Recurring blocks include: "Do Not Disturb," "Blocked," "Personal," "Focus Time," "Lunch?," "Maybe Lunch," "Definitely Not Available," and "Why Did You Even Try."</p>
 </div>
